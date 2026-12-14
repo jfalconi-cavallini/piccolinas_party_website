@@ -4,19 +4,37 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useReveal } from "@/hooks/useReveal";
 
-const localImages = Array.from({ length: 15 }, (_, i) => ({
-  src: `/images/decoration${i + 1}.jpg`,
-  alt: `Decoration ${i + 1}`,
-}));
+const localImages = [
+  { src: "/images/decoration1.jpg", alt: "Reception hall with purple uplighting and set tables" },
+  { src: "/images/decoration3.jpg", alt: "Gold sequin backdrop with custom foam name letters" },
+  { src: "/images/decoration5.jpg", alt: "Gold and navy head table with throne and white floral garland" },
+  { src: "/images/decoration6.jpg", alt: "Purple and white balloon arch over a garden backdrop" },
+  { src: "/images/decoration7.jpg", alt: "Quinceañera head table with gold drapery and butterflies" },
+  { src: "/images/decoration8.jpg", alt: "Rainbow balloon arch for a class of 2023 graduation" },
+  { src: "/images/decoration9.jpg", alt: "Ballroom with black linens, gold sashes and draped ceiling" },
+  { src: "/images/decoration10.jpg", alt: "Black and gold table setting with crystal centerpiece" },
+  { src: "/images/decoration12.jpg", alt: "Ivory reception with gold sashes and tall floral centerpieces" },
+  { src: "/images/decoration13.jpg", alt: "Reception tables with red roses and ivory draped ceiling" },
+  { src: "/images/gallery/sage-ivory-circle-backdrop.jpg", alt: "Sage and ivory draped circle backdrop with white roses" },
+  { src: "/images/decoration14.jpg", alt: "Black tables with red sashes beneath string lights" },
+  { src: "/images/gallery/ceremony-aisle-sage-backdrop.jpg", alt: "Ceremony aisle with gold Chiavari chairs and sage circle backdrop" },
+  { src: "/images/decoration15.jpg", alt: "Black and gold sequin stage with red ceiling drapery" },
+  { src: "/images/gallery/gold-thrones-flower-wall.jpg", alt: "Gold thrones beneath a rose flower wall with red drapery" },
+  { src: "/images/gallery/emerald-gold-reception.jpg", alt: "Reception with gold chargers, emerald runners and gold Chiavari chairs" },
+  { src: "/images/gallery/red-gold-loveseat-backdrop.jpg", alt: "Red and gold sequin backdrop with a gold carved loveseat" },
+  { src: "/images/gallery/red-gold-sweetheart-canopy.jpg", alt: "Red and gold sequin canopy over a sweetheart table" },
+  { src: "/images/gallery/blush-gold-barn-reception.jpg", alt: "Barn reception with gold chargers, blush napkins and pampas centerpieces" },
+  { src: "/images/gallery/lit-backdrop-red-roses.jpg", alt: "Head table with twinkle-light backdrop and red rose arrangements" },
+  { src: "/images/gallery/butterfly-sweetheart-table.jpg", alt: "Sweetheart table with butterflies, candelabra and lace head tables" },
+  { src: "/images/gallery/outdoor-hexagon-arch-red-roses.jpg", alt: "Outdoor hexagon arch with red roses over a draped table" },
+  { src: "/images/gallery/white-drape-mr-mrs-table.jpg", alt: "White draped backdrop with Mr & Mrs sweetheart table and gold vases" },
+  { src: "/images/gallery/blush-ivory-ceiling-anniversary.jpg", alt: "Blush and ivory ceiling draping over an anniversary reception" },
+];
 
-interface Props {
-  supabaseImages?: { src: string; alt: string }[];
-}
-
-export default function Gallery({ supabaseImages }: Props) {
+export default function Gallery() {
   const revealRef = useReveal<HTMLDivElement>();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const images = supabaseImages && supabaseImages.length > 0 ? supabaseImages : localImages;
+  const images = localImages;
 
   const close = useCallback(() => setActiveIndex(null), []);
   const prev = useCallback(() => {
