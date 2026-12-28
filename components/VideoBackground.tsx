@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 /*
   GLOBAL VIDEO BACKGROUND
@@ -40,13 +40,26 @@ function mapScrollToVideo(scrollP: number): number {
   return 1;
 }
 
+function subscribeToViewport(onStoreChange: () => void) {
+  window.addEventListener("resize", onStoreChange);
+  return () => window.removeEventListener("resize", onStoreChange);
+}
+
+function getIsMobileSnapshot() {
+  return window.innerWidth <= 768;
+}
+
+function getIsMobileServerSnapshot() {
+  return true;
+}
+
 export default function VideoBackground() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isMobile, setIsMobile] = useState(true);
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth <= 768);
-  }, []);
+  const isMobile = useSyncExternalStore(
+    subscribeToViewport,
+    getIsMobileSnapshot,
+    getIsMobileServerSnapshot
+  );
 
   useEffect(() => {
     if (isMobile) return;

@@ -3,64 +3,46 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useReveal } from "@/hooks/useReveal";
+import { albumPhotoCount, galleryAlbumHref, openGalleryAlbum, type AlbumId } from "@/lib/gallery";
 
 type Tab = "decorations" | "foamcutouts" | "pinatas";
 
-const centerpieces = [
-  "Rose Garden Centerpiece",
-  "Golden Cascading Tower",
-  "Floral Dream Arrangement",
-  "Crystal & Greenery Display",
-  "Bohemian Wildflower Setting",
-  "Champagne Elegance Setup",
-  "Pastel Garden Design",
+const tabAlbum: Record<Tab, AlbumId> = {
+  decorations: "centerpieces",
+  foamcutouts: "foamcutouts",
+  pinatas: "pinatas",
+};
+
+const decorItems = [
+  { id: 1, src: "/images/decoration10.jpg", name: "Crystal Centerpiece Setting", tag: "Custom" },
+  { id: 2, src: "/images/decoration9.jpg", name: "Black & Gold Ballroom Tables", tag: null },
+  { id: 3, src: "/images/decoration12.jpg", name: "Ivory Floral Centerpieces", tag: null },
+  { id: 4, src: "/images/decoration13.jpg", name: "Red Rose Centerpieces", tag: "Custom" },
+  { id: 5, src: "/images/decoration14.jpg", name: "Gold Sequin Table Details", tag: null },
+  { id: 6, src: "/images/gallery/blush-gold-barn-reception.jpg", name: "Pampas & Blush Centerpieces", tag: null },
 ];
 
-const foamNames = [
-  "Custom Name Display",
-  "Number Silhouette Set",
-  "Character Foam Cutout",
-  "Monogram Letter Set",
-  "Crown & Stars Display",
-  "Custom Theme Board",
+const foamCutoutItems = [
+  { id: 1, src: "/images/decoration3.jpg", name: "Custom Name Letters", tag: "Popular" },
+  { id: 2, src: "/images/decoration8.jpg", name: "Graduation Foam Letters", tag: null },
 ];
 
-const pinataNamesArr = [
-  "Star Burst Piñata",
-  "Princess Theme Piñata",
-  "Unicorn Piñata",
-  "Birthday Explosion Piñata",
-  "Floral Piñata Design",
-  "Animal Theme Piñata",
-  "Rainbow Mini Piñata",
-  "Color Confetti Piñata",
-  "Geometric Piñata",
-  "Custom Portrait Piñata",
-  "Fiesta Jumbo Piñata",
-  "Celebration Burst Piñata",
-  "Classic Star Piñata",
+const pinatas = [
+  { id: 1, src: "/images/pinata1.jpg", name: "Number One Cowgirl Piñata", tag: "Bestseller" },
+  { id: 2, src: "/images/pinata2.jpg", name: "SpongeBob & Patrick Piñata", tag: null },
+  { id: 3, src: "/images/pinata3.jpg", name: "Mario Piñata", tag: null },
+  { id: 4, src: "/images/pinata4.jpg", name: "Sonic Piñata", tag: "Bestseller" },
+  { id: 5, src: "/images/pinata5.jpg", name: "Mickey Mouse Piñata", tag: null },
+  { id: 6, src: "/images/pinata6.jpg", name: "Minnie Mouse Piñata", tag: null },
+  { id: 7, src: "/images/pinata7.jpg", name: "Ambulance Piñata", tag: "New" },
+  { id: 8, src: "/images/pinata8.jpg", name: "Grogu Character Piñata", tag: "Bestseller" },
+  { id: 9, src: "/images/pinata9.jpg", name: "Hello Kitty Piñata", tag: null },
+  { id: 10, src: "/images/pinata10.jpg", name: "Paw Patrol Piñata", tag: null },
+  { id: 11, src: "/images/pinata11.jpg", name: "Disney Princess Piñata", tag: null },
+  { id: 12, src: "/images/pinata12.jpg", name: "Hello Kitty Round Piñata", tag: "Bestseller" },
+  { id: 13, src: "/images/pinata13.jpg", name: "Spider-Man Piñata", tag: null },
+  { id: 14, src: "/images/pinata14.jpg", name: "Sonic Head Piñata", tag: "New" },
 ];
-
-const decorItems = centerpieces.map((name, i) => ({
-  id: i + 1,
-  src: `/images/decoration${i + 9}.jpg`,
-  name,
-  tag: i % 3 === 0 ? "Custom" : null,
-}));
-
-const foamCutoutItems = foamNames.map((name, i) => ({
-  id: i + 1,
-  src: `/images/decoration${(i % 15) + 1}.jpg`,
-  name,
-  tag: i % 3 === 0 ? "Popular" : null,
-}));
-
-const pinatas = pinataNamesArr.map((name, i) => ({
-  id: i + 1,
-  src: `/images/pinata${i + 1}.jpg`,
-  name,
-  tag: i % 4 === 0 ? "Bestseller" : i % 7 === 0 ? "New" : null,
-}));
 
 const tabLabels: Record<Tab, string> = {
   decorations: "Centerpieces",
@@ -98,7 +80,7 @@ export default function Shop() {
         </div>
 
         {/* Editorial tab bar */}
-        <div style={{ display: "flex", justifyContent: "center", marginBottom: 60 }}>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 28, flexWrap: "wrap" }}>
           {(["decorations", "foamcutouts", "pinatas"] as Tab[]).map((tab, i) => (
             <button
               key={tab}
@@ -123,6 +105,28 @@ export default function Shop() {
               {tabLabels[tab]}
             </button>
           ))}
+        </div>
+
+        <div style={{ textAlign: "center", marginBottom: 48 }}>
+          <a
+            href={galleryAlbumHref(tabAlbum[activeTab])}
+            onClick={(e) => {
+              e.preventDefault();
+              openGalleryAlbum(tabAlbum[activeTab]);
+            }}
+            style={{
+              fontFamily: "'Cinzel', serif",
+              fontSize: 10,
+              letterSpacing: "2px",
+              textTransform: "uppercase",
+              color: "#C9A84C",
+              textDecoration: "none",
+              borderBottom: "1px solid rgba(201,168,76,0.45)",
+              paddingBottom: 3,
+            }}
+          >
+            View Album ({albumPhotoCount(tabAlbum[activeTab])} photos)
+          </a>
         </div>
 
         {/* Product grid */}

@@ -16,9 +16,9 @@ Merced, CA event-decor and party-rental business. Est. 2005. Single-page marketi
 - No database, no CMS, no API routes as of this writing — every piece of content lives in `app/page.tsx` (~2300 lines), one function per section, rendered in order by `Home()`.
 
 ## Page structure (in render order)
-Nav → Hero → Marquee → Story → Services (8 cards) → Rentals → Gallery (15-photo masonry + lightbox) → Shop (tabbed: Centerpieces / Foam Cutouts / Piñatas, no prices — "Inquire" links to contact) → Testimonials → Banner → Contact (EmailJS form) → Footer.
+Nav → Hero → Marquee → Story → Services (8 cards that open photo albums) → Rentals (cards open the Rentals album) → Gallery (categorized albums + lightbox) → Shop (tabbed: Centerpieces / Foam Cutouts / Piñatas, no prices — "Inquire" links to contact) → Testimonials → Banner → Contact (EmailJS form) → Footer.
 
-Images live in `public/images/` — `decoration1-15.jpg`, `pinata1-13.jpg`, plus logos. No dedicated foam-cutout photos exist yet; the Shop's Foam Cutouts tab currently reuses `decoration*.jpg` files as placeholders.
+Images live in `public/images/` — `decoration1-15.jpg`, `pinata1-14.jpg`, `gallery/*.jpg` (12 event photos), plus logos. Album membership is defined in `lib/gallery.ts`. Dedicated foam-cutout photos are `decoration3.jpg` and `decoration8.jpg`.
 
 ## Conventions / decisions made so far
 - Business founding date is **2005** (not 2006 — this was corrected everywhere: Hero, Story, Footer, `layout.tsx` metadata). Stat callouts use "20+ Years" (rounded, paired with "over two decades" in prose).
@@ -28,6 +28,7 @@ Images live in `public/images/` — `decoration1-15.jpg`, `pinata1-13.jpg`, plus
 
 ## Data
 No database. The Supabase-backed admin was removed (Dec 2026) and the Supabase project
-deleted. Gallery photos are static files in `public/images/` listed in
-`components/Gallery.tsx`; Shop and Services content is hardcoded in their components.
-To change photos, edit those files and redeploy.
+deleted. Gallery photos are static files in `public/images/` catalogued in
+`lib/gallery.ts` and rendered by `components/Gallery.tsx`. Service and rental cards
+link to `#gallery/<albumId>`. Shop and Services copy is hardcoded in their components.
+To change photos, edit `lib/gallery.ts` (and Shop if needed) and redeploy.

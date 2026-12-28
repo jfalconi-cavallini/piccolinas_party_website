@@ -119,7 +119,7 @@ export default function Testimonials() {
                   fontWeight: 700,
                 }}
               >
-                "
+                &quot;
               </div>
 
               <p
