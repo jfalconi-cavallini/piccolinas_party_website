@@ -24,7 +24,7 @@
   MOBILE: renders a static 100vh hero with CSS fade-in.
 */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 
 const SCROLL_HEIGHT_VH = 600;
@@ -36,6 +36,19 @@ function easeIn(t: number): number {
   return t * t * t;
 }
 
+function subscribeToViewport(onStoreChange: () => void) {
+  window.addEventListener("resize", onStoreChange);
+  return () => window.removeEventListener("resize", onStoreChange);
+}
+
+function getIsMobileSnapshot() {
+  return window.innerWidth <= 768;
+}
+
+function getIsMobileServerSnapshot() {
+  return false;
+}
+
 export default function VideoHero() {
   const sectionRef    = useRef<HTMLElement>(null);
   const ch0Ref        = useRef<HTMLDivElement>(null);
@@ -43,12 +56,12 @@ export default function VideoHero() {
   const ch2Ref        = useRef<HTMLDivElement>(null);
   const scrollIndRef  = useRef<HTMLDivElement>(null);
   const progressRef   = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile]         = useState(false);
   const [staticLoaded, setStaticLoaded] = useState(false);
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth <= 768);
-  }, []);
+  const isMobile = useSyncExternalStore(
+    subscribeToViewport,
+    getIsMobileSnapshot,
+    getIsMobileServerSnapshot
+  );
 
   useEffect(() => {
     if (!isMobile) return;
@@ -210,7 +223,7 @@ export default function VideoHero() {
             Dream <span style={{ color: "#C9A84C" }}>Blooms</span>
           </h1>
           <p style={{ fontFamily: "'Lato', sans-serif", fontSize: 14, fontWeight: 300, color: "rgba(253,248,240,0.75)", letterSpacing: "0.5px", maxWidth: 380, margin: "0 auto 36px", lineHeight: 1.8 }}>
-            Merced's premier event design studio. Weddings, celebrations, and
+            Merced&apos;s premier event design studio. Weddings, celebrations, and
             unforgettable moments crafted since 2005.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
@@ -310,7 +323,7 @@ export default function VideoHero() {
               <div style={{ height: 1, width: 52, background: "rgba(201,168,76,0.5)" }} />
             </div>
             <p style={{ fontFamily: "'Lato', sans-serif", fontSize: 15, fontWeight: 300, color: "rgba(253,248,240,0.90)", letterSpacing: "0.5px", maxWidth: 460, margin: "0 0 44px", lineHeight: 1.85, textShadow: "0 1px 16px rgba(0,0,0,0.9)" }}>
-              Merced's most distinguished event design studio. Weddings, celebrations,
+              Merced&apos;s most distinguished event design studio. Weddings, celebrations,
               and unforgettable moments — crafted with passion since 2005.
             </p>
             <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>

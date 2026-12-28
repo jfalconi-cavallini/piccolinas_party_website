@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { openGalleryAlbum, type AlbumId } from "@/lib/gallery";
 
 export default function Footer() {
   return (
@@ -29,7 +30,7 @@ export default function Footer() {
                 maxWidth: 280,
               }}
             >
-              Merced's premier event design studio since 2005. Crafting
+              Merced&apos;s premier event design studio since 2005. Crafting
               unforgettable celebrations with artistry, elegance, and love.
             </p>
           </div>
@@ -84,10 +85,21 @@ export default function Footer() {
             >
               Services
             </h4>
-            {["Weddings", "Quinceañeras", "Piñatas", "Centerpieces", "Rentals", "Foam Cutouts"].map((s) => (
+            {[
+              { label: "Weddings", href: "#gallery/weddings", albumId: "weddings" as AlbumId },
+              { label: "Quinceañeras", href: "#gallery/quinceaneras", albumId: "quinceaneras" as AlbumId },
+              { label: "Piñatas", href: "#gallery/pinatas", albumId: "pinatas" as AlbumId },
+              { label: "Centerpieces", href: "#gallery/centerpieces", albumId: "centerpieces" as AlbumId },
+              { label: "Rentals", href: "#gallery/rentals", albumId: "rentals" as AlbumId },
+              { label: "Foam Cutouts", href: "#gallery/foamcutouts", albumId: "foamcutouts" as AlbumId },
+            ].map((s) => (
               <a
-                key={s}
-                href="#services"
+                key={s.label}
+                href={s.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  openGalleryAlbum(s.albumId);
+                }}
                 style={{
                   display: "block",
                   fontFamily: "'Lato', sans-serif",
@@ -101,7 +113,7 @@ export default function Footer() {
                 onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "#C9A84C")}
                 onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "rgba(255,255,255,0.4)")}
               >
-                {s}
+                {s.label}
               </a>
             ))}
           </div>

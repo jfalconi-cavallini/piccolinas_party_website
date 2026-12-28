@@ -67,7 +67,7 @@ export default function Contact() {
         <div ref={revealRef} data-reveal>
           <span className="section-eyebrow">Get In Touch</span>
           <h2 className="section-title" style={{ marginBottom: 8, color: "#FDF8F0" }}>
-            Let's Create
+            Let&apos;s Create
           </h2>
           <h2
             className="section-title"
@@ -88,9 +88,9 @@ export default function Contact() {
               marginBottom: 48,
             }}
           >
-            Whether you're envisioning an intimate gathering or a grand
+            Whether you&apos;re envisioning an intimate gathering or a grand
             celebration, we would love to hear about your dream. Reach
-            out and let's begin designing something extraordinary together.
+            out and let&apos;s begin designing something extraordinary together.
           </p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
@@ -176,7 +176,7 @@ export default function Contact() {
                   lineHeight: 1.8,
                 }}
               >
-                Your message has been received. We'll be in touch within
+                Your message has been received. We&apos;ll be in touch within
                 24 hours to begin crafting your dream event.
               </p>
             </div>

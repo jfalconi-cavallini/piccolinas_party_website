@@ -2,14 +2,30 @@
 
 import Image from "next/image";
 import { useReveal } from "@/hooks/useReveal";
+import {
+  albumPhotoCount,
+  galleryAlbumHref,
+  openGalleryAlbum,
+  photoCountLabel,
+  type AlbumId,
+} from "@/lib/gallery";
 
-const featured = [
+type Service = {
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  albumId: AlbumId;
+};
+
+const featured: Service[] = [
   {
     title: "Weddings",
     subtitle: "Full-Service Luxury",
     description:
       "From first concept to final farewell, we orchestrate every floral, lighting, and décor element. Your love story deserves a stage worthy of its beauty.",
     image: "/images/decoration4.jpg",
+    albumId: "weddings",
   },
   {
     title: "Quinceañeras",
@@ -17,44 +33,50 @@ const featured = [
     description:
       "A milestone celebration deserves a court worthy of its honoree — custom décor, staging, and styling that make the day utterly unforgettable.",
     image: "/images/decoration5.jpg",
+    albumId: "quinceaneras",
   },
 ];
 
-const supporting = [
+const supporting: Service[] = [
   {
     title: "Birthday Parties",
     subtitle: "Celebrations of Joy",
     description:
       "From first birthdays to milestone ages, we design themed décor that turns any birthday into a beautifully unforgettable celebration.",
-    image: "/images/decoration10.jpg",
+    image: "/images/decoration6.jpg",
+    albumId: "birthdays",
   },
   {
     title: "Graduations",
     subtitle: "Milestone Moments",
     description:
       "Celebrate every achievement with custom colors, banners, and styling for grad parties big or small.",
-    image: "/images/decoration11.jpg",
+    image: "/images/decoration8.jpg",
+    albumId: "graduations",
   },
   {
     title: "Special Events",
     subtitle: "Any Occasion",
     description:
       "Baby showers, corporate galas, university functions, school events — we transform any venue into a curated world built around your vision.",
-    image: "/images/decoration12.jpg",
+    image: "/images/decoration15.jpg",
+    albumId: "specialevents",
   },
   {
     title: "Custom Centerpieces",
     subtitle: "Artisan Crafted",
     description:
       "Each centerpiece is a work of art — handcrafted to match your palette and theme. No two alike, just as no two celebrations are alike.",
-    image: "/images/decoration7.jpg",
+    image: "/images/decoration10.jpg",
+    albumId: "centerpieces",
   },
   {
     title: "Custom Foam Cutouts",
     subtitle: "Personalized Décor",
     description:
       "Custom foam cutout figures and letters — perfect for photo backdrops, entrance statements, and personalized party accents.",
-    image: "/images/decoration8.jpg",
+    image: "/images/decoration3.jpg",
+    albumId: "foamcutouts",
   },
   {
     title: "Custom Piñatas",
@@ -62,19 +84,38 @@ const supporting = [
     description:
       "A beloved tradition brought to life with handcrafted artisan piñatas in any theme, character, size, or color.",
     image: "/images/pinata1.jpg",
+    albumId: "pinatas",
   },
 ];
 
-function ServiceCard({ svc, height }: { svc: typeof featured[0]; height: number }) {
+function ServiceCard({ svc, height }: { svc: Service; height: number }) {
+  const count = albumPhotoCount(svc.albumId);
+
   return (
-    <div
+    <a
+      href={galleryAlbumHref(svc.albumId)}
       className="svc-card gallery-item"
-      style={{ position: "relative", height, cursor: "pointer", overflow: "hidden" }}
+      onClick={(e) => {
+        e.preventDefault();
+        openGalleryAlbum(svc.albumId);
+      }}
+      style={{
+        position: "relative",
+        height,
+        cursor: "pointer",
+        overflow: "hidden",
+        display: "block",
+        textDecoration: "none",
+        userSelect: "none",
+        WebkitUserSelect: "none",
+        WebkitTouchCallout: "none",
+      }}
     >
       <Image
         src={svc.image}
         alt={svc.title}
         fill
+        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
         style={{ objectFit: "cover", transition: "transform 0.7s ease" }}
       />
       <div
@@ -85,16 +126,7 @@ function ServiceCard({ svc, height }: { svc: typeof featured[0]; height: number 
           transition: "background 0.4s ease",
         }}
       />
-      <div
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          padding: "36px",
-          zIndex: 2,
-        }}
-      >
+      <div className="svc-card-copy">
         <div
           style={{
             fontFamily: "'Cinzel', serif",
@@ -129,6 +161,7 @@ function ServiceCard({ svc, height }: { svc: typeof featured[0]; height: number 
         >
           {svc.description}
         </p>
+        <span className="svc-album-cta">View Album ({photoCountLabel(count)})</span>
       </div>
       <div
         style={{
@@ -145,7 +178,7 @@ function ServiceCard({ svc, height }: { svc: typeof featured[0]; height: number 
         }}
         className="svc-accent"
       />
-    </div>
+    </a>
   );
 }
 
@@ -155,6 +188,7 @@ export default function Services() {
   return (
     <section
       id="services"
+      className="services-section"
       style={{
         background: "rgba(6,4,2,0.58)",
         padding: "120px 40px",
@@ -162,7 +196,6 @@ export default function Services() {
         overflow: "hidden",
       }}
     >
-      {/* Watermark */}
       <div
         style={{
           position: "absolute",
@@ -182,7 +215,6 @@ export default function Services() {
       </div>
 
       <div style={{ maxWidth: 1280, margin: "0 auto", position: "relative", zIndex: 1 }}>
-        {/* Header */}
         <div ref={revealRef} data-reveal style={{ textAlign: "center", marginBottom: 64 }}>
           <span
             style={{
@@ -221,11 +253,10 @@ export default function Services() {
             }}
           >
             From intimate weddings to grand celebrations — every service is delivered with the
-            same obsessive attention to detail and personal care.
+            same obsessive attention to detail and personal care. Tap a card to open that album.
           </p>
         </div>
 
-        {/* Featured pair — Weddings + Quinceañeras */}
         <div
           style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 3, marginBottom: 3 }}
           className="services-featured"
@@ -235,17 +266,15 @@ export default function Services() {
           ))}
         </div>
 
-        {/* Supporting grid */}
         <div
           style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 3 }}
           className="services-supporting"
         >
           {supporting.map((svc) => (
-            <ServiceCard key={svc.title} svc={svc} height={320} />
+            <ServiceCard key={svc.title} svc={svc} height={360} />
           ))}
         </div>
 
-        {/* CTA */}
         <div style={{ textAlign: "center", marginTop: 60 }}>
           <a href="#contact" className="btn-primary">
             <span>Inquire About Your Event</span>
@@ -254,14 +283,37 @@ export default function Services() {
       </div>
 
       <style>{`
+        .svc-card-copy {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          padding: 36px;
+          z-index: 2;
+        }
+        .svc-album-cta {
+          display: inline-block;
+          margin-top: 16px;
+          font-family: 'Cinzel', serif;
+          font-size: 10px;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          color: #C9A84C;
+          border-bottom: 1px solid rgba(201,168,76,0.55);
+          padding-bottom: 3px;
+        }
         .svc-card:hover .svc-accent { transform: scaleX(1) !important; }
         .svc-card:hover img { transform: scale(1.06); }
+        .svc-card:hover .svc-album-cta { color: #E8D5A3; }
         @media (max-width: 900px) {
           .services-featured { grid-template-columns: 1fr !important; }
           .services-supporting { grid-template-columns: repeat(2, 1fr) !important; }
         }
         @media (max-width: 600px) {
+          .services-section { padding: 80px 20px !important; }
           .services-supporting { grid-template-columns: 1fr !important; }
+          .svc-card { height: 340px !important; }
+          .svc-card-copy { padding: 22px !important; }
         }
       `}</style>
     </section>
