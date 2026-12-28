@@ -344,6 +344,10 @@ export function albumPhotoCount(id: AlbumId): number {
   return getAlbum(id).photos.length;
 }
 
+export function photoCountLabel(count: number): string {
+  return `${count} ${count === 1 ? "photo" : "photos"}`;
+}
+
 export function allUniquePhotos(): GalleryPhoto[] {
   const seen = new Set<string>();
   const unique: GalleryPhoto[] = [];
@@ -370,6 +374,15 @@ export function parseGalleryHash(hash: string): AlbumId | "all" | null {
   return isAlbumId(match[1]) ? match[1] : null;
 }
 
+export function scrollGalleryTarget(albumId: AlbumId | "all" = "all") {
+  if (typeof window === "undefined") return;
+  const targetId = albumId === "all" ? "gallery" : "gallery-album";
+  const target = document.getElementById(targetId) ?? document.getElementById("gallery");
+  if (!target) return;
+  const top = target.getBoundingClientRect().top + window.scrollY - 84;
+  window.scrollTo({ top, behavior: "smooth" });
+}
+
 export function openGalleryAlbum(albumId: AlbumId | "all" = "all") {
   if (typeof window === "undefined") return;
   const hash = albumId === "all" ? "#gallery" : `#gallery/${albumId}`;
@@ -377,10 +390,6 @@ export function openGalleryAlbum(albumId: AlbumId | "all" = "all") {
     window.history.pushState(null, "", hash);
   }
   window.dispatchEvent(new Event("piccolinas:gallery"));
-  const section = document.getElementById("gallery");
-  if (!section) return;
-  const top = section.getBoundingClientRect().top + window.scrollY - 84;
-  window.scrollTo({ top, behavior: "smooth" });
 }
 
 export const TOTAL_PHOTO_COUNT = allUniquePhotos().length;

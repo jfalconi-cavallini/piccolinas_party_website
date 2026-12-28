@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useReveal } from "@/hooks/useReveal";
-import { albumPhotoCount, galleryAlbumHref, openGalleryAlbum } from "@/lib/gallery";
+import { albumPhotoCount, galleryAlbumHref, openGalleryAlbum, photoCountLabel } from "@/lib/gallery";
 
 const categories = [
   {
@@ -134,7 +134,7 @@ function RentalCard({
         >
           {cat.description}
         </p>
-        <span className="rental-album-cta">View Album ({count} photos)</span>
+        <span className="rental-album-cta">View Album ({photoCountLabel(count)})</span>
       </div>
     </a>
   );

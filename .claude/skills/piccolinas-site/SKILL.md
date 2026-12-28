@@ -30,5 +30,6 @@ Images live in `public/images/` — `decoration1-15.jpg`, `pinata1-14.jpg`, `gal
 No database. The Supabase-backed admin was removed (Dec 2026) and the Supabase project
 deleted. Gallery photos are static files in `public/images/` catalogued in
 `lib/gallery.ts` and rendered by `components/Gallery.tsx`. Service and rental cards
-link to `#gallery/<albumId>`. Shop and Services copy is hardcoded in their components.
-To change photos, edit `lib/gallery.ts` (and Shop if needed) and redeploy.
+link to `#gallery/<albumId>` and scroll to that album's photos. Shop and Services copy
+is hardcoded in their components. To change photos, edit `lib/gallery.ts` (and Shop if
+needed) and redeploy.

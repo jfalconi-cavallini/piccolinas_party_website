@@ -6,6 +6,7 @@ import {
   albumPhotoCount,
   galleryAlbumHref,
   openGalleryAlbum,
+  photoCountLabel,
   type AlbumId,
 } from "@/lib/gallery";
 
@@ -160,7 +161,7 @@ function ServiceCard({ svc, height }: { svc: Service; height: number }) {
         >
           {svc.description}
         </p>
-        <span className="svc-album-cta">View Album ({count} photos)</span>
+        <span className="svc-album-cta">View Album ({photoCountLabel(count)})</span>
       </div>
       <div
         style={{

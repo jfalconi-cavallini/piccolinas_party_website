@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useReveal } from "@/hooks/useReveal";
-import { albumPhotoCount, galleryAlbumHref, openGalleryAlbum, type AlbumId } from "@/lib/gallery";
+import { albumPhotoCount, galleryAlbumHref, openGalleryAlbum, photoCountLabel, type AlbumId } from "@/lib/gallery";
 
 type Tab = "decorations" | "foamcutouts" | "pinatas";
 
@@ -125,7 +125,7 @@ export default function Shop() {
               paddingBottom: 3,
             }}
           >
-            View Album ({albumPhotoCount(tabAlbum[activeTab])} photos)
+            View Album ({photoCountLabel(albumPhotoCount(tabAlbum[activeTab]))})
           </a>
         </div>
 

@@ -8,6 +8,8 @@ import {
   allUniquePhotos,
   getAlbum,
   parseGalleryHash,
+  photoCountLabel,
+  scrollGalleryTarget,
   TOTAL_PHOTO_COUNT,
   type AlbumId,
   type GalleryPhoto,
@@ -44,12 +46,6 @@ export default function Gallery() {
       if (!parsed) return;
       setActiveAlbum(parsed);
       setActiveIndex(null);
-      if (window.location.hash.startsWith("#gallery/")) {
-        const section = document.getElementById("gallery");
-        if (!section) return;
-        const top = section.getBoundingClientRect().top + window.scrollY - 84;
-        window.scrollTo({ top, behavior: "smooth" });
-      }
     };
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
@@ -61,6 +57,15 @@ export default function Gallery() {
       window.removeEventListener("piccolinas:gallery", syncFromHash);
     };
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!window.location.hash.startsWith("#gallery")) return;
+    const timer = window.setTimeout(() => {
+      scrollGalleryTarget(activeAlbum);
+    }, 40);
+    return () => window.clearTimeout(timer);
+  }, [activeAlbum]);
 
   const close = useCallback(() => setActiveIndex(null), []);
   const prev = useCallback(() => {
@@ -98,15 +103,17 @@ export default function Gallery() {
   return (
     <section id="gallery" className="gallery-section">
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
-        <div ref={revealRef} data-reveal style={{ textAlign: "center", marginBottom: 40 }}>
+        <div ref={revealRef} data-reveal style={{ textAlign: "center", marginBottom: activeAlbum === "all" ? 40 : 24 }}>
           <span className="section-eyebrow">Photo Albums</span>
           <h2 className="section-title" style={{ marginBottom: 16, color: "#FDF8F0" }}>
             Browse Every <em style={{ color: "#C9A84C" }}>Album</em>
           </h2>
-          <p className="section-subtitle" style={{ color: "rgba(253,248,240,0.65)" }}>
-            Tap an album to see every photo in that collection. Tap any picture
-            to open it full screen, then swipe or use the arrows to move through the album.
-          </p>
+          {activeAlbum === "all" && (
+            <p className="section-subtitle" style={{ color: "rgba(253,248,240,0.65)" }}>
+              Tap an album to see every photo in that collection. Tap any picture
+              to open it full screen, then swipe or use the arrows to move through the album.
+            </p>
+          )}
         </div>
 
         <div className="album-tabs" role="tablist" aria-label="Photo albums">
@@ -388,17 +395,30 @@ export default function Gallery() {
           margin-top: 6px;
           line-height: 1.5;
         }
+        #gallery-album {
+          scroll-margin-top: 84px;
+        }
         @media (max-width: 900px) {
           .album-photo-grid { grid-template-columns: repeat(3, 1fr); }
         }
         @media (max-width: 700px) {
           .gallery-section { padding: 80px 20px; }
+          .album-tabs {
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+          }
+          .album-tab { flex: 0 0 auto; }
           .album-photo-grid { grid-template-columns: repeat(2, 1fr); }
-          .gallery-lightbox { padding: 64px 12px 108px; }
-          .lightbox-nav { width: 44px; height: 44px; top: auto; bottom: 22px; transform: none; }
+          .gallery-lightbox { padding: 64px 12px 148px; }
+          .lightbox-nav { width: 44px; height: 44px; top: auto; bottom: 18px; transform: none; }
           .lightbox-prev { left: 16px; }
           .lightbox-next { right: 16px; }
-          .lightbox-frame { height: min(62vh, 560px); }
+          .lightbox-frame { height: min(54vh, 500px); }
+          .lightbox-meta { bottom: 74px; }
         }
       `}</style>
     </section>
@@ -454,7 +474,7 @@ function AlbumGroup({
           <p className="album-group-sub">{subtitle}</p>
         </div>
         <button type="button" className="album-open-link" onClick={onOpenAlbum}>
-          View album ({photos.length} photos)
+          View album ({photoCountLabel(photos.length)})
         </button>
       </div>
       <PhotoGrid photos={photos} onOpenPhoto={onOpenPhoto} />
@@ -473,7 +493,7 @@ function SelectedAlbum({
 }) {
   const album = getAlbum(albumId);
   return (
-    <div>
+    <div id="gallery-album">
       <div className="album-group-header">
         <div>
           <button type="button" className="album-back-link" onClick={onBack}>
@@ -481,7 +501,7 @@ function SelectedAlbum({
           </button>
           <h3 className="album-group-title" style={{ marginTop: 12 }}>
             {album.title}{" "}
-            <em style={{ color: "#C9A84C", fontStyle: "normal" }}>({album.photos.length} photos)</em>
+            <em style={{ color: "#C9A84C", fontStyle: "normal" }}>({photoCountLabel(album.photos.length)})</em>
           </h3>
           <p className="album-group-sub">{album.subtitle}</p>
         </div>
